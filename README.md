@@ -20,3 +20,21 @@ Download the [pinned source CSV](https://raw.githubusercontent.com/rfordatascien
 The [weekly source and collection notes](https://github.com/rfordatascience/tidytuesday/tree/c608a60d1798bbcd73ac50bb573e470444a18c28/data/2026/2026-12-01) describe the compiled dataset and its contributing catalogues. The browser checks the pinned CSV’s SHA-256 before running. This repository distributes our original exercise under MIT and fetches the historical data from its source. Category shares describe this compilation.
 
 [Original coverage chart and Google Sheets script](https://bulldo.gs/demos/tidy-country-coverage/) · [Separate instructor answer key](instructor/answer-key.md)
+
+
+## Install the R lesson for a class
+
+Choose the corrected source package for a first installation. For an update rehearsal, work one question in version 1.0.0 before installing 1.0.1. Both packages run the lesson on your computer.
+
+```r
+install.packages("learnr")
+install.packages(
+  "https://github.com/bulldo-gs/tidytuesday-country-coverage/releases/download/learnr-course-v1/bulldogscoverage_1.0.1.tar.gz",
+  repos = NULL, type = "source"
+)
+learnr::run_tutorial("country-coverage", package = "bulldogscoverage")
+```
+
+[Download the original 1.0.0 lesson](https://github.com/bulldo-gs/tidytuesday-country-coverage/releases/download/learnr-course-v1/bulldogscoverage_1.0.0.tar.gz) or [browse its current R Markdown source](learnr/inst/tutorials/country-coverage/coverage.Rmd). RStudio can also list the installed lesson in its Tutorial pane.
+
+Version 1.0.1 clarifies the last exercise and keeps the tutorial ID, tutorial version and exercise labels. In the tested local R profile, the submitted 1,799 answer returned after installing the correction. The second question stayed unanswered. Renaming the first exercise or increasing the tutorial version made the first question available again. A new browser using the same local R profile still showed the previous answer. A separate local storage directory started empty. Hosted tutorials can use browser storage; check the configuration where your students run the lesson.

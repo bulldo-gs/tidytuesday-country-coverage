@@ -1,0 +1,49 @@
+---
+title: "Who disappears from a country chart?"
+output: learnr::tutorial
+runtime: shiny_prerendered
+description: "Compare the denominator for all entries with the subset that records a country."
+tutorial:
+  id: "bulldogs-country-coverage"
+  version: "1"
+---
+
+```{r setup, include=FALSE}
+library(learnr)
+```
+
+## Count the entries
+
+The December 1, 2026 TidyTuesday data have 1,990 entries in six categories. Of those, 191 lack a recorded country. A map of entries with a recorded country leaves those rows out.
+
+```{r recorded-denominator, echo=FALSE}
+question("Which denominator gives the share for one category among entries with a recorded country?",
+  answer("1,990 entries"),
+  answer("1,799 entries", correct = TRUE),
+  answer("191 entries"),
+  correct = "Yes. Subtract the 191 missing-country entries from all 1,990.",
+  allow_retry = TRUE, random_answer_order = FALSE)
+```
+
+## Change one entry
+
+In the Incorrupt Body category, five of 91 entries record a country. Suppose one additional entry now has a known country in a working copy. Keep the other categories unchanged.
+
+```{r changed-population, echo=FALSE}
+question("Which two counts give the new share for this category among entries with a known country?",
+  answer("6 out of 91"),
+  answer("6 out of 1,800", correct = TRUE),
+  answer("5 out of 1,799"),
+  correct = "Yes. The numerator and the recorded-country denominator each rise by one.",
+  allow_retry = TRUE, random_answer_order = FALSE)
+```
+
+Try changing the count of newly known countries. Compare the category share within the mapped population to coverage among the category's own 91 entries.
+
+```{r check-proportions, exercise=TRUE}
+newly_known <- 1
+c(share_of_mapped = (5 + newly_known) / (1799 + newly_known),
+  coverage_in_category = (5 + newly_known) / 91)
+```
+
+The hypothetical change is a teaching example. [TidyTuesday source and data credits](https://github.com/rfordatascience/tidytuesday/tree/c608a60d1798bbcd73ac50bb573e470444a18c28/data/2026/2026-12-01) · [Original worksheet and instructor key](https://github.com/bulldo-gs/tidytuesday-country-coverage)

@@ -1,0 +1,11 @@
+Package: bulldogscoverage
+Type: Package
+Title: Check the Denominator in a Country-Coverage Chart
+Version: 1.0.1
+Authors@R: person("bulldo.gs", role = c("aut", "cre"), email = "hello@bulldo.gs")
+Description: An interactive TidyTuesday lesson comparing all recorded examples
+    with the subset that names a country. Includes six aggregate counts and an
+    exercise in which one missing country is supplied hypothetically.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Imports: learnr (>= 0.11.0)
