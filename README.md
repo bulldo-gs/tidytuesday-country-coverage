@@ -42,3 +42,7 @@ learnr::run_tutorial("country-coverage", package = "bulldogscoverage")
 [Download the original 1.0.0 lesson](https://github.com/bulldo-gs/tidytuesday-country-coverage/releases/download/learnr-course-v1/bulldogscoverage_1.0.0.tar.gz) or [browse its current R Markdown source](learnr/inst/tutorials/country-coverage/coverage.Rmd). RStudio can also list the installed lesson in its Tutorial pane.
 
 Version 1.0.1 clarifies the last exercise and keeps the tutorial ID, tutorial version and exercise labels. In the tested local R profile, the submitted 1,799 answer returned after installing the correction. The second question stayed unanswered. Renaming the first exercise or increasing the tutorial version made the first question available again. A new browser using the same local R profile still showed the previous answer. A separate local storage directory started empty. Hosted tutorials can use browser storage; check the configuration where your students run the lesson.
+
+## When does a missing observation count as zero?
+
+Try the [five-visit bird checklist exercise for Sheets and R](https://github.com/bulldo-gs/ebird-checklist-workshop). Two survey visits omit the same species, but only one observer reported a complete checklist. Predict which visit contributes a non-detection before running Cornell’s `auk_zerofill()` on the complete lists. The fictional practice data and matching workbook are included.
